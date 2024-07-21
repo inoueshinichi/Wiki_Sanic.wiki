@@ -118,5 +118,27 @@ class TomlConfig(SanicConfig):
     return retval
 ```
 
+## Handler
++ Requestに対してResponse関数(async or sync)
++ 戻り値は, sanic.response.HTTPResponseだが, 便利なヘルパー関数が多数ある
+
+### 主な便利メソッド
++ from sanic import json as sanic_json
++ from sanic import html as sanic_html
++ from sanic import redirect as sanic_redirect
++ from sanic import text as sanic_text
+
+```
+# 例
+
+from sanic.request import Request
+from sanic import text as sanic_text
+
+@app.get('/foo')
+async def foo_handler(request: Request):
+  return sanic_text('I saied foo')
+```
+
+
 
 
