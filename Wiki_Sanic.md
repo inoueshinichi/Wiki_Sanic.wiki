@@ -140,5 +140,24 @@ async def foo_handler(request: Request):
 ```
 
 
+## 非同期と同期
++ sanic・・・ワーカー数をコアの半分で設定するのが良さそう
+
+### 同期
+```
+@app.get('/sync')
+def sync_handler(request):
+  time.sleep(0.1)
+  return text('Done')
+```
+
+### 非同期
+```
+@app.get('/async')
+async def async_handler(request):
+  await asyncio.sleep(0.1)
+  return text('Done')
+```
+
 
 
