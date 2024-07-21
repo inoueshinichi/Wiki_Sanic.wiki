@@ -59,6 +59,21 @@ app = Sanic.get_app("my_awesome_server")
 
 ## Configuration
 ```
+from sanic import Sanic
+app.Sanic("MyApp")
 
+# pattern 1
+app.config.DB_NAME = "tiny-tank_db"
+app.config["DB_USER"] = "tiny-tank_user"
+
+# pattern 2
+db_settings = {
+  'DB_HOST': 'localhost',
+  'DB_NAME': 'tiny-tank_db',
+  'DB_USER': 'tiny-tank_user,
+}
+app.config.update(db_settings)
 ```
+
+
 
