@@ -78,3 +78,10 @@ async def hello_world(request: sanic_Request) -> sanic_text:
   return sanic_text('Hello World!")
 ```
 
+## オーバライド可能なデコレータ一覧
++ @origins
++ @expose_headers
++ @allow_headers
++ @supports_credentials
++ @max_age
+
