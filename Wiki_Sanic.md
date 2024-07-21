@@ -75,5 +75,17 @@ db_settings = {
 app.config.update(db_settings)
 ```
 
+## Factory Pattern
+```
+from sanic import Sanic
+from .path.to.config import MyConfig
+from .path.to.some.blueprint import bp
+
+def create_app(config=MyConfig) -> Sanic:
+  app = Sanic('MyApp', config=config)
+  app.blueprint(bp)
+  return app # Sanic by factory 
+```
+
 
 
