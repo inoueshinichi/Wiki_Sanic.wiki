@@ -22,7 +22,7 @@ async def hello_world(request: Request):
   return text("Hello world!")
 ```
 
-## Instanceの生成
+## Instance
 ```
 from sanic import Sanic
 app = Sanic('MyApp')
@@ -92,6 +92,30 @@ def create_app(config=MyConfig) -> Sanic:
   app = Sanic('MyApp', config=config)
   app.blueprint(bp)
   return app # Sanic by factory 
+```
+
+## Sanic config powered by config file
+```
+from sanic import Sanic
+from sanic import text as sanic_text
+from sanic.config import Config as SanicConfig
+
+class TomlConfig(SanicConfig):
+  
+  def __init__(self, *args, path: str, **kwargs):
+    super().__init__(*args, **kwargs)
+    with open(path, 'r') as f:
+      self.apply(toml.load(f))
+
+  def apply(self, config):
+    self.update(self._to_uppercase(config))
+
+  def _to_uppercase(self, obj: Dict[str, Any]) -> Dict[str, Any]:
+    retval: Dict[str, Any] = {}
+    for key, value in obj.items():
+      retval[key.upper()] = value
+
+    return retval
 ```
 
 
