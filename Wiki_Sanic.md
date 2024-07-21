@@ -77,6 +77,13 @@ app.config.update(db_settings)
 
 ## Factory Pattern
 ```
+# MyConfig
+from sanic.config import Config as SanicConfig
+
+class MyConfig(SanicConfig):
+  FOO = "bar"
+
+# Sanic
 from sanic import Sanic
 from .path.to.config import MyConfig
 from .path.to.some.blueprint import bp
