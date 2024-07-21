@@ -9,22 +9,23 @@
 + str or List[str]
 + 初期値: `*`
 + `access-control-allow-headers`
++ サーバ側で受け入れを許可するRequestヘッダーの一覧.
 
 ## CORS_ALWAYS_SEND
 + bool
 + 初期値: True
 + `access-control-allow-origin`
-+ True: 常に`access-control-origin`が設定される
-+ False: RequestにOriginヘッダが存在する場合にのみ`access-control-allow-origin`が設定される
++ True: 常にResponseヘッダーに`access-control-origin`が付加される.
++ False: RequestヘッダーにOriginヘッダが存在する場合にのみ`access-control-allow-origin`が付加される.
 
 ## CORS_AUTOMATIC_OPTIONS
 + bool
 + 初期値: True
-+ 次の3つが自動で設定される. `access-control-allow-headers`, `access-control-max-age`, `access-control-allow-methods`
++ 次の3つが自動でResponseヘッダーに付加される. `access-control-allow-headers`, `access-control-max-age`, `access-control-allow-methods`
 + Falseの時: `@corsデコレータ`の付加で可能となる
 
 
 ## CORS_EXPOSE_HEADERS
 + str or List[str]
 + 初期値: ""
-+ `access-control-expose-headers`
++ `access-control-expose-headers`をResponseヘッダーに付加する
