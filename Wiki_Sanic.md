@@ -22,3 +22,43 @@ async def hello_world(request: Request):
   return text("Hello world!")
 ```
 
+## Instanceの生成
+```
+from sanic import Sanic
+app = Sanic('MyApp')
+```
+
+## Application Context
++ DBにアタッチする例
+```
+app = Sanic('MyApp')
+app.ctx.db = Database()
+
+or
+
+app = Sanic('MyApp')
+
+@app.before_sever_start
+async def attach_db(app, loop):
+  app, ctx, db = Database()
+  ...
+```
+
+## App Registry
+```
+# ./path/to/server.py
+from sanic import Sanic
+app = Sanic("my_awesome_server")
+
+=> 
+
+#  ./path/to/somewhere.py
+from sanic import Sanic
+app = Sanic.get_app("my_awesome_server")
+```
+
+## Configuration
+```
+
+```
+
