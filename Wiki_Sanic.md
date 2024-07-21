@@ -159,5 +159,41 @@ async def async_handler(request):
   return text('Done')
 ```
 
+## Full annotated handler
+```
+from sanic.response import HTTPResponse, text
+from sanic.request import Request
+
+@app.get('/typed')
+async def typd_handler(request: Request) -> HTTPResponse:
+  return text('Done')
+```
+
+## Naming your handlers
++ 全てのハンドラは自動的に名前(関数名)をつけることができる.
++ デバッグで役に立つ
++ 同じハンドラ関数に2つ以上のデコレータをつける場合, nameを独自に付ける必要がある.(MUST)
++ nameは必ず一意にすること. これを破るとプログラムは動かない.
+```
+# Handler name is will be "foo_handler"
+
+# 自動的に名前をつける
+@app.get('/foo')
+async def foo_handler(request):
+  return text('I saied foo')
+
+# 明示的に名前をつける
+@app.get('/foo', name='foo')
+async def foo_handler(request):
+  return text('I said foo!')
+
+# 複数デコレータ
+@app.get('/foo/<arg>', name='foo_arg')
+@app.get('/foo')
+async def foo(request, arg=None):
+  return text('I said foo!')
+```
+
+
 
 
