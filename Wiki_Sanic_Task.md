@@ -7,7 +7,7 @@
 
 ## 現在稼働しているSanic管轄下のイベントループにtaskをスケジューリング
 
-### SanicのAppサーバのイベントループ起動前に指定taskをスケジューリング対象に追加する方法
+### 稼働中のSanicイベントループにtaskをスケジューリングする方法
 ```
 e.g.1
 app = Sanic()
@@ -31,3 +31,20 @@ asyncd def explicit_inject(app):
 app.add_task(explicit_inject(app))
 ```
 
+### SanicのAppサーバのイベントループ起動前に指定taskをスケジューリング対象に追加する方法
++ app.run()前に直接asyncioのCoroutineをSanic管轄下のイベントループにスケジューリングしてはいけない
++ taskのスケジューリングは, メインプロセスではなく, Workerプロセス単位で行う. 
++ Workerプロセスは, メインプロセスでの処理が完了するまで起動しない.
+```
+def slow_worker():
+  pass
+
+async def even_slower(delay: int):
+  asyncio.sleep(delay)
+
+app = Sanic()
+app.add_task(slow_worker)
+app.add_task(even_slower(10))
+app.run(...)
+
+```
