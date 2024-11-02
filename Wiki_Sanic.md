@@ -118,6 +118,24 @@ class TomlConfig(SanicConfig):
     return retval
 ```
 
+## Request&Response
++ from sanic.request import SanicRequest
++ from sanic.response import SanicResponse
+```
+@app.get('/typed')
+async def typed_handle(request: SanicRequest) -> SanicResponse:
+  return text('Done')
+```
+
+### SanicRequestの中身
++ `request.json`: json形式をパースしてDictに変換. `{"foo": "bar"}`
++ `request.body`: rawバイト(バイナリ). `b'{"foo": "bar"}'`
+
+#### `request.form`
++ formの独自型: `{"for": ["bar"]}`.
++ `request.form.get("foo")`: -> `bar`
++ `request.form.getlist("foo")`: -> `["bar"]`
+
 ## Handler
 + Requestに対してResponse関数(async or sync)
 + 戻り値は, sanic.response.HTTPResponseだが, 便利なヘルパー関数が多数ある
