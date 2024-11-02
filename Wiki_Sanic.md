@@ -204,8 +204,8 @@ async def handler(request: MyCustomRequest):
 ```
 
 ### Request Query Parameters
-+ `request.args`
-+ `request.query_args`
++ `request.args`: Dict[str, Any]
++ `request.query_args`: List[Tuple[Any, ...]]
 ```
 @app.get("/your/path/to/search")
 async def search(request: SanicRequest):
