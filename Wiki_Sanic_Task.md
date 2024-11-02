@@ -80,3 +80,25 @@ print(app.tasks)
 ```
 + キャンセルされたtaskが再起動するのを防ぐために`app.purge_tasks()`という関数もある. これは, 完了やキャンセルなどいかなる状態のtaskも消す
 
+## Websocket通信に役立つパターン
+```
+async def receiver(ws):
+  while True:
+    message = await ws.recv()
+    if not message:
+      break
+    print(f"Received: {message}")
+
+@app.websocket("/feed")
+async def feed(request: SanicRequest, ws):
+  task_name = f"receiver: {request.id}"
+  request.app.add_task(receiver(ws), name=task_name)
+  try:
+    while True:
+     await request.app.event('my.custom.event')
+     await ws.send('return message')
+  finally:
+    # when the websocket closes, let's cleanup the task
+    await request.app.cancel_task(task_name)
+    request.app.purge_tasks()
+```
