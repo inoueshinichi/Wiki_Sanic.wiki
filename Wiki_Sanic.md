@@ -94,6 +94,31 @@ def create_app(config=MyConfig) -> Sanic:
   return app # Sanic by factory 
 ```
 
+### SanicRequest.get_current()
+```
+import logging
+from sanic import Sanic, SanicRequest, json
+from sanic.exceptions import SanicException
+from sanic.log import LOGGING_CONFIG_DEFAULTS
+LOGGING_FORMAT = (
+  "%(asctime)s - (%(name)s)[%(levelname)s][%(host)s]:"
+  "%(required_id)s %(request)s %(message)s %(status)d % (bytes)d"
+)
+
+old_factory = logging.getLogRecordFactory()
+def record_factory(*args, **kwargs):
+  record = old_factory(*args, **kwargs)
+  record.request_id = ""
+  try:
+    result = SanicRequest.get_current()
+  except SanicException as e:
+    pass
+  else:
+    record.request_id = str(request_id)
+  finally:
+    pass
+```
+
 ## Sanic config powered by config file
 ```
 from sanic import Sanic
