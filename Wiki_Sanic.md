@@ -118,7 +118,7 @@ class TomlConfig(SanicConfig):
     return retval
 ```
 
-## Request&Response
+## Request & Response
 + from sanic.request import SanicRequest
 + from sanic.response import SanicResponse
 ```
