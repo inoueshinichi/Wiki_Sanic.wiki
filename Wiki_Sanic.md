@@ -205,7 +205,7 @@ async def handler(request: MyCustomRequest):
 
 ### Request Query Parameters
 + `request.args`: Dict[str, Any]
-+ `request.query_args`: List[Tuple[Any, ...]]
++ `request.query_args`: List[Tuple[str, str]]
 ```
 @app.get("/your/path/to/search")
 async def search(request: SanicRequest):
@@ -214,6 +214,23 @@ async def search(request: SanicRequest):
   if not q:
     return text("No query string provided")
   return text(f"Searching for: {q}")
+```
++ `$ curl "http://localhost:8000?key1=val1&key2=val2&key1=val3`
+```
+print(request.args)
+>>> {'key1': ['val1', 'val3'], 'key2': ['val2']}
+
+print(request.args.get('key1'))
+>>> val1
+
+print(request.args.getlist('key1'))
+>>> ['val1', 'val3']
+
+print(request.query_args)
+>>> [('key1', 'val1'),('key2','val2'),('key1','val3')]
+
+print(request.query_string)
+>>> "key1=val1&key2=val2&key1=val3"
 ```
 
 ## Handler
