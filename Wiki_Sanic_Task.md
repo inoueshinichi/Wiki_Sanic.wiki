@@ -48,3 +48,35 @@ app.add_task(even_slower(10))
 app.run(...)
 
 ```
+
+### Named Task
++ task生成時にSanicにnameを使ってtaskのトラッキング依頼が可能
+```
+e.g.
+app = Sanic()
+
+def slow_worker():
+  pass
+
+app.add_task(slow_worker, name='slow_worker')
+```
++ `app.get_task(name=)`を使ってSanic管轄下のプログラムのどこからでも指定taskを取得可能
++ taskのキャンセルには, `app.cancel_task(name=)`を用いる
+```
+e.g.
+app = Sanic()
+~
+def slow_worker():
+  pass
+
+app.add_task(slow_worker, name='slow_worker')
+~
+task = app.get_task(name='slow_worker')
+await app.cancel_task(name='slow_worker')
+```
++ Sanicのイベントループにスケジューリング済みのすべてのtaskは, app.tasksプロパティで確認できる
+```
+print(app.tasks)
+```
++ キャンセルされたtaskが再起動するのを防ぐために`app.purge_tasks()`という関数もある. これは, 完了やキャンセルなどいかなる状態のtaskも消す
+
