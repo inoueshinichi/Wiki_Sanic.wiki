@@ -173,6 +173,34 @@ async def handler(request: MyCustomRequest):
   return text(f"User ID: {request.user_id}")
 ```
 
+### Custom Request Context
++ sanic.request.SanicRequestのサブクラスを作った後に, `make_context()`メソッドを追加する.
++ `make_context()`は, staticメソッド
+```
+from sanic import Sanic, SanicRequest
+from types import SimpleNameSpace
+
+class MyCustomRequest(SanicRequest):
+  def __init__(self, *args, **kwargs):
+    super().__init__(*args, **kwargs)
+    self.ctx.user_id = self.headers.get("X-User-ID")
+ 
+ @staticmethod
+ def make_context() -> MyCustomContext:
+  return MyCustomContext()
+
+@dataclass
+class MyCustomContext:
+  user_id = str = Name
+
+~
+
+app = Sanic(name="my_example", request_class=MyCustomRequest)
+
+@app.route('/')
+async def handler(request: MyCustomRequest):
+  return text(f"User ID: {request.user_id}")
+```
 
 ## Handler
 + Requestに対してResponse関数(async or sync)
