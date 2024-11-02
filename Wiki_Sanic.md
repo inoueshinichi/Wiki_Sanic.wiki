@@ -150,6 +150,7 @@ async def typed_handle(request: SanicRequest) -> SanicResponse:
 # List[File]
 [File(type='application/octet-stream', body=b'hello\n', name='TEST')]
 ```
+
 ### Custom Request Object
 + sanic.request.Requestの派生クラス
 + 特定のメソッドや追加情報の付加に便利
@@ -200,6 +201,19 @@ app = Sanic(name="my_example", request_class=MyCustomRequest)
 @app.route('/')
 async def handler(request: MyCustomRequest):
   return text(f"User ID: {request.user_id}")
+```
+
+### Request Query Parameters
++ `request.args`
++ `request.query_args`
+```
+@app.get("/your/path/to/search")
+async def search(request: SanicRequest):
+  queries = request.query_args
+  q = queries.get('q') # ?q=<value>
+  if not q:
+    return text("No query string provided")
+  return text(f"Searching for: {q}")
 ```
 
 ## Handler
