@@ -136,6 +136,22 @@ async def typed_handle(request: SanicRequest) -> SanicResponse:
 + `request.form.get("foo")`: -> `bar`
 + `request.form.getlist("foo")`: -> `["bar"]`
 
+#### `request.files`
++ `$ curl -F "my_file=@/path/to/TEST" http://localhost:8000/your/api/ver
++ `request.files`: 
+```
+# Return value in sanic request
+{
+  "my_file": [File(type='application/octet-stream', body=b'hello world'\n', name='TEST')]
+}
+```
++ `request.files.getlist('my_file')`
+```
+# List[File]
+[File(type='application/octet-stream', body=b'hello\n', name='TEST')]
+```
+
+
 ## Handler
 + Requestに対してResponse関数(async or sync)
 + 戻り値は, sanic.response.HTTPResponseだが, 便利なヘルパー関数が多数ある
