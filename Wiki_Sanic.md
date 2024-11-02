@@ -316,6 +316,25 @@ return redirect("/your/url/path/to/login")
 return empty()
 ```
 
+#### Returning JSON data
+```
+from sanic import json
+from sanic.response.types import JSONResponse
+
+# 便利メソッド for JSON
+res = json(...)
+
+res.set_body(<raw_body>)
+res.append(<value>[array]) # list.append()と同じ
+res.extend(<value>)
+res.update(<value>) # dict.update() と同じ
+res.pop() # listpop or dict.pop と同じ
+
+# e.g.
+res = json({"foo": "bar"})
+res = set_body({"foo": "bar", "something": "else"})
+```
+
 ## Handler
 + Requestに対してResponse関数(async or sync)
 + 戻り値は, sanic.response.HTTPResponseだが, 便利なヘルパー関数が多数ある
