@@ -150,9 +150,8 @@ class TomlConfig(SanicConfig):
     return retval
 ```
 
-## Request & Response
+## Request
 + from sanic.request import SanicRequest
-+ from sanic.response import SanicResponse
 ```
 @app.get('/typed')
 async def typed_handle(request: SanicRequest) -> SanicResponse:
@@ -264,6 +263,26 @@ print(request.query_args)
 print(request.query_string)
 >>> "key1=val1&key2=val2&key1=val3"
 ```
+
+## Response
++ from sanic.response import SanicResponse
++ すべてのハンドラ(requestの受け取り関数[async])は, レスポンスオブジェクトを返す.
++ middlewareオプションを設定することで, middleware側でレスポンスオブジェクトを返すこともできる.
+
+```
+from sanic import Sanic, HTTPResponse
+
+app = Sanic(name='example')
+
+@app.route("")
+def handler(_):
+  return HTTPResponse()
+```
++ text: Content-Type: text/plain; charset=utf-8
++ html: Content-Type: text/html; charset=utf-8
++ json: Content-Type: application/json; charset=utf-8
++ file: Content-Type: N/A(なし) ※ Sanicは, ファイルの中身を解析して自動でMIME-TYPEを推定する
+
 
 ## Handler
 + Requestに対してResponse関数(async or sync)
