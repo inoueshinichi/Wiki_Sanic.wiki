@@ -282,6 +282,11 @@ def handler(_):
 + html: Content-Type: text/html; charset=utf-8
 + json: Content-Type: application/json; charset=utf-8
 + file: Content-Type: N/A(なし) ※ Sanicは, ファイルの中身を解析して自動でMIME-TYPEを推定する
++ file_streaming: Content-Type: N/A(なし) ※ ファイルと同じように自動でMIME-TYPEを推定する
++ raw: Content-Type: application/octet-stream
++ redirect: Content-Type: text/html; charset=utf-8 (302)
++ empty: Content-Type: N/A(なし) (RFC2616) (204 by default)
+
 
 
 ## Handler
