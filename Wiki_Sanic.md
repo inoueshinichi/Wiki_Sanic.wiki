@@ -117,6 +117,13 @@ def record_factory(*args, **kwargs):
     record.request_id = str(request_id)
   finally:
     pass
+
+logging.setLogRecordFactory(record_factory)
+LOGGING_CONFIG_DEFAULT['formatters']['access']['format'] = LOGGING_FORMAT
+
+# すべてのlogメッセージにrequest.idを追加
+app = Sanic(name="example", log_config=LOGGING_CONFIG_DEFAULTS)
+
 ```
 
 ## Sanic config powered by config file
