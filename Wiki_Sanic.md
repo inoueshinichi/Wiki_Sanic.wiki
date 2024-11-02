@@ -286,8 +286,35 @@ def handler(_):
 + raw: Content-Type: application/octet-stream
 + redirect: Content-Type: text/html; charset=utf-8 (302)
 + empty: Content-Type: N/A(なし) (RFC2616) (204 by default)
+```
+# Text
+return text("Hello Sanic")
 
+# HTML
+return html('<!DOCTYPE html><html lang="jp"> ....</html>')
 
+# JSON
+return json({ "foo": "bar" }, status=200)
+
+# FILE (MIME-TYPEが自動推定される)
+return await file("host/your/path/to/whatever.png")
+
+# MIME-TYPEを明示する場合のFILE
+return await file("host/your/path/to/whatever.png", mime_type="image/png")
+
+# FileStream
+return await file_stream("host/your/path/to/whatever.mp4")
+return await file_stream("host/your/path/to/whatever.mp4", mime_type="video/mp4")
+
+# Raw(バイナリ)
+return raw(b"This is raw bytes returned from sanic server")
+
+# Redirect
+return redirect("/your/url/path/to/login")
+
+# Empty
+return empty()
+```
 
 ## Handler
 + Requestに対してResponse関数(async or sync)
