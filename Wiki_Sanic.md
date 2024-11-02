@@ -150,6 +150,28 @@ async def typed_handle(request: SanicRequest) -> SanicResponse:
 # List[File]
 [File(type='application/octet-stream', body=b'hello\n', name='TEST')]
 ```
+### Custom Request Object
++ sanic.request.Requestの派生クラス
++ 特定のメソッドや追加情報の付加に便利
+```
+e.g. クライアントがユーザIDを含むカスタムヘッダを送ってくる場合,
+     カスタムヘッダを解析して, UserIDを保持することをCustom Requestに担当してもらう
+
+from sanic import Sanic, SanicRequest
+
+class MyCustomRequest(SanicRequest):
+  def __init__(self, *args, **kwargs):
+    super().__init__(*args, **kwargs)
+    self.user_id = self.headers.get("X-User-ID")
+
+~
+
+app = Sanic(name="my_example", request_class=MyCustomRequest)
+
+@app.route('/')
+async def handler(request: MyCustomRequest):
+  return text(f"User ID: {request.user_id}")
+```
 
 
 ## Handler
